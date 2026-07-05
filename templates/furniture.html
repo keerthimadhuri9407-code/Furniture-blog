@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Furniture</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<h1>Furniture List</h1>
+
+
+{% for item in items %}
+<div class="card">
+    <h3>{{ item.name }}</h3>
+    <p><b>Price:</b> {{ item.price }}</p>
+    <p>{{ item.description }}</p>
+
+    <a href="/order/">
+        <button>Order Now</button>
+    </a>
+</div>
+{% endfor %}
+
+</body>
+</html>

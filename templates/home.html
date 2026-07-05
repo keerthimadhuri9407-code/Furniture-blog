@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Furniture Blog</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<div class="title">
+    <h1>Furniture Blog</h1>
+</div>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/furniture/">Furniture</a>
+    <a href="/about/">About</a>
+
+    {% if user.is_authenticated %}
+        <a href="/order/">Order</a>
+        <a href="/logout/">Logout</a>
+    {% else %}
+        <a href="/login/">Login</a>
+        <a href="/register/">Register</a>
+    {% endif %}
+</nav>
+<nav>
+    ...
+</nav>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="message">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+
+<div class="container">
+    <h2>Welcome to Furniture Blog</h2>
+
+    <p>
+        This website displays different types of furniture. Users can register,
+        login, and place furniture orders.
+    </p>
+</div>
+
+</body>
+</html>
